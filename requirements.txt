@@ -11,13 +11,17 @@
 pandas>=2.0.0
 scikit-learn>=1.3.0
 numpy>=1.24.0
+tokenizers
 
 # --- Progress Bars (optional but nice) ---
 tqdm>=4.66.0
 
 # --- Visualization (for plot_history.py) ---
 matplotlib>=3.7.0
+seaborn
 
 # --- Web / API (nếu dùng api.py) ---
+fastapi
+uvicorn
 flask>=3.0.0
 flask-cors>=4.0.0

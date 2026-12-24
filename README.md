@@ -2,6 +2,10 @@
 
 Chatbot AI tự huấn luyện từ đầu, chuyên giải đáp câu hỏi môn **Toán Rời Rạc**. Mô hình sử dụng kiến trúc **Transformer Decoder-only** được xây dựng bằng PyTorch thuần.
 
+Đây là bản mình phát triển tiếp từ đồ án nhóm môn Xử lý ngôn ngữ tự nhiên ([repo của nhóm](https://github.com/Tai-02/Transformer-chatbox)). Model 87 triệu tham số đã huấn luyện xong nằm ở [Hugging Face](https://huggingface.co/Minhtan210905/Toan-Roi-Rac-87M).
+
+Muốn chạy luôn mà không cần huấn luyện: tải `model.pt` ở Hugging Face, đặt vào `models/best/model.pt`, cài thư viện ở Bước 1 và 2 rồi làm Bước 5.
+
 ---
 
 ## 📂 Cấu trúc thư mục
@@ -11,7 +15,7 @@ Transformer-chatbox/
 ├── data/
 │   ├── raw/               ← output.csv (dữ liệu gốc)
 │   ├── augmented/         ← augmented.csv (tự tạo)
-│   └── processed/         ← data.pkl, vocab.pkl (tự tạo)
+│   └── processed/         ← data.pkl, vocab.pkl, bpe_tokenizer.json (tự tạo)
 ├── models/
 │   ├── all/               ← model_small.pt, model_medium.pt, model_large.pt
 │   └── best/              ← model.pt (model tốt nhất, dùng cho Web)
@@ -19,6 +23,7 @@ Transformer-chatbox/
 ├── src/
 │   ├── model.py           ← Kiến trúc Transformer
 │   ├── augment_data.py    ← Tăng cường dữ liệu
+│   ├── train_tokenizer.py ← Huấn luyện BPE tokenizer
 │   ├── preprocess.py      ← Tokenize & tạo vocab
 │   ├── train_gpu.py       ← Huấn luyện trên GPU
 │   ├── train.py           ← Huấn luyện trên CPU
@@ -81,12 +86,13 @@ pip install -r requirements.txt
 
 ### Bước 3 – Chuẩn bị dữ liệu
 
-Tải file dữ liệu: [Google Drive](https://drive.google.com/drive/folders/17U5mYwNusa2OKSnUFA4fyNiI6aPK1_vd?usp=sharing)  
+File `data/raw/output.csv` đã có sẵn trong repo. Bản gốc của nhóm: [Google Drive](https://drive.google.com/drive/folders/17U5mYwNusa2OKSnUFA4fyNiI6aPK1_vd?usp=sharing)  
 Đặt vào: `data/raw/output.csv`  
 *(Định dạng: `topic,question,answer` hoặc phân cách bằng `;`)*
 
 ```powershell
 python src/augment_data.py   # tạo data/augmented/augmented.csv
+python src/train_tokenizer.py # tạo data/processed/bpe_tokenizer.json
 python src/preprocess.py     # tạo data/processed/data.pkl + vocab.pkl
 ```
 

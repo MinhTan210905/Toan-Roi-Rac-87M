@@ -156,15 +156,15 @@ cython_debug/
 .vscode/
 
 # Project Specific - Transformer
-models/*.pt
-models/*.pth
-models/*.h5
+models/
 logs/
-data/raw/
-data/processed/
-data/augmented/
+data/raw/*
+data/processed/*
+data/augmented/*
+data/*.sqlite
 
 # Cho phép push các file dữ liệu cốt lõi phục vụ API
 !data/raw/output.csv
 !data/augmented/output_augmented.csv
 !data/processed/vocab.pkl
+!data/processed/bpe_tokenizer.json
