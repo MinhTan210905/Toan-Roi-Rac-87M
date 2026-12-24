@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toán Rời Rạc – Chatbot</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+    <link rel="stylesheet" href="/assets/style.css?v=33">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+</head>
+
+<body data-theme="dark">
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">✨</span>
+                    <span class="logo-title">Toán Rời Rạc</span>
+                </div>
+                <button class="icon-btn menu-btn" id="menuToggle" aria-label="Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+                        <line x1="9" y1="3" x2="9" y2="21"></line>
+                        <polyline class="sidebar-chevron" points="15 15 12 12 15 9"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sidebar-new-chat">
+                <button class="new-chat-btn" id="newChatBtn" title="Cuộc trò chuyện mới">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                    </svg>
+                    <span class="text">Cuộc trò chuyện mới</span>
+                </button>
+            </div>
+
+            <div class="sidebar-label">Gần đây</div>
+            <div class="sidebar-body" id="sessionList">
+                <!-- Sessions loaded by JS -->
+            </div>
+
+            <div class="sidebar-label" style="margin-top: 16px;">Gợi ý câu hỏi</div>
+            <div class="sidebar-suggestions">
+                <button class="sidebar-sg-btn" onclick="askSuggestion('Đồ thị Euler là gì?')">
+                    <span class="sg-icon-side">📌</span> <span class="text">Đồ thị Euler</span>
+                </button>
+                <button class="sidebar-sg-btn" onclick="askSuggestion('Thuật toán Dijkstra hoạt động như thế nào?')">
+                    <span class="sg-icon-side">🗺️</span> <span class="text">Thuật toán Dijkstra</span>
+                </button>
+                <button class="sidebar-sg-btn" onclick="askSuggestion('Nguyên lý Dirichlet là gì?')">
+                    <span class="sg-icon-side">🕊️</span> <span class="text">Nguyên lý Dirichlet</span>
+                </button>
+                <button class="sidebar-sg-btn" onclick="askSuggestion('Phân biệt hoán vị, chỉnh hợp, tổ hợp')">
+                    <span class="sg-icon-side">🧮</span> <span class="text">Tổ hợp - Hoán vị</span>
+                </button>
+                <button class="sidebar-sg-btn" onclick="askSuggestion('Thế nào là quan hệ tương đương?')">
+                    <span class="sg-icon-side">🔗</span> <span class="text">Quan hệ tương đương</span>
+                </button>
+                <button class="sidebar-sg-btn" onclick="askSuggestion('Đại số Bool là gì?')">
+                    <span class="sg-icon-side">💡</span> <span class="text">Đại số Bool</span>
+                </button>
+                <button class="sidebar-sg-btn"
+                    onclick="askSuggestion('Kruskal và Prim tìm cây khung nhỏ nhất như thế nào?')">
+                    <span class="sg-icon-side">🌳</span> <span class="text">Cây khung nhỏ nhất</span>
+                </button>
+                <button class="sidebar-sg-btn" onclick="askSuggestion('Làm sao biết đồ thị có chu trình Hamilton?')">
+                    <span class="sg-icon-side">🔄</span> <span class="text">Chu trình Hamilton</span>
+                </button>
+            </div>
+
+            <div class="sidebar-footer" style="margin-top: auto; padding: 16px; border-top: 1px solid var(--border);">
+                <button class="sidebar-sg-btn" id="themeToggleBtn" style="width: 100%; justify-content: center;">
+                    <span class="sg-icon-side" id="themeIcon">☀️</span> <span class="text" id="themeText">Giao diện
+                        Sáng</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- MAIN -->
+        <main class="main-content">
+            <header class="chat-header">
+                <div class="header-left">
+                    <button class="icon-btn menu-btn-mobile" id="menuToggleMobile" aria-label="Menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+                            <line x1="9" y1="3" x2="9" y2="21"></line>
+                            <polyline class="sidebar-chevron" points="15 15 12 12 15 9"></polyline>
+                        </svg>
+                    </button>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn danger" id="deleteBtn" title="Xóa cuộc trò chuyện này"
+                        style="display:none;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="chat-container" id="chatContainer">
+                <!-- Welcome -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <h1 class="welcome-title"><span class="gradient-text" id="welcomeTitleText">Xin chào, Tân
+                            Minh</span></h1>
+                    <h2 class="welcome-subtitle" id="welcomeSubtitleText">Hôm nay tôi có thể giúp gì cho bạn?</h2>
+                </div>
+
+                <div class="chat-messages" id="chatMessages"></div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <div class="input-container">
+                        <textarea class="chat-input" id="chatInput" placeholder="Nhập câu hỏi tại đây" rows="1"
+                            autofocus></textarea>
+                        <div class="input-actions">
+                            <button class="send-btn" id="sendBtn" title="Gửi">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="input-footer">Chatbot có thể mắc sai sót. Vui lòng kiểm tra lại thông tin quan
+                        trọng.</div>
+                </div>
+            </div>
+            <div class="bottom-spacer"></div>
+        </main>
+    </div>
+    <script src="/assets/app.js?v=43"></script>
+</body>
+
+</html>
