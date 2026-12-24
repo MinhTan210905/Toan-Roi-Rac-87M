@@ -2,7 +2,9 @@
 
 Chatbot AI tự huấn luyện từ đầu, chuyên giải đáp câu hỏi môn **Toán Rời Rạc**. Mô hình sử dụng kiến trúc **Transformer Decoder-only** được xây dựng bằng PyTorch thuần.
 
-Đây là bản mình phát triển tiếp từ đồ án nhóm môn Xử lý ngôn ngữ tự nhiên ([repo của nhóm](https://github.com/Tai-02/Transformer-chatbox)). Model 87 triệu tham số đã huấn luyện xong nằm ở [Hugging Face](https://huggingface.co/Minhtan210905/Toan-Roi-Rac-87M).
+🤗 **Model đã huấn luyện (large, 87 triệu tham số):** [huggingface.co/Minhtan210905/Toan-Roi-Rac-87M](https://huggingface.co/Minhtan210905/Toan-Roi-Rac-87M)
+
+Đây là bản mình phát triển tiếp từ đồ án nhóm môn Xử lý ngôn ngữ tự nhiên ([repo của nhóm](https://github.com/Tai-02/Transformer-chatbox)).
 
 Muốn chạy luôn mà không cần huấn luyện: tải `model.pt` ở Hugging Face, đặt vào `models/best/model.pt`, cài thư viện ở Bước 1 và 2 rồi làm Bước 5.
 
@@ -38,13 +40,13 @@ Transformer-chatbox/
 
 ## ⚙️ Thông số các mô hình
 
-| Cấu hình | D_Model | Layers | Heads | Batch | Epochs | LR   |
-|:---------|:-------:|:------:|:-----:|:-----:|:------:|:----:|
-| small    | 256     | 4      | 8     | 64    | 200    | 5e-4 |
-| medium   | 512     | 6      | 8     | 32    | 300    | 3e-4 |
-| large    | 768     | 12     | 12    | 8     | 500    | 1e-4 |
+| Cấu hình | Tham số    | D_Model | Layers | Heads | Batch | Epochs | LR   |
+|:---------|:----------:|:-------:|:------:|:-----:|:-----:|:------:|:----:|
+| small    | 3,9 triệu  | 256     | 4      | 8     | 64    | 200    | 5e-4 |
+| medium   | 20,6 triệu | 512     | 6      | 8     | 32    | 300    | 3e-4 |
+| large    | 87 triệu   | 768     | 12     | 12    | 128   | 500    | 3e-4 |
 
-Model **large** yêu cầu ~4GB VRAM. Nếu OOM, giảm `BATCH_SIZE` xuống `4` trong `MODEL_CONFIGS["large"]`.
+Model **large** yêu cầu ~4GB VRAM khi `BATCH_SIZE` là 8. Nếu OOM, giảm `BATCH_SIZE` xuống `4` trong `MODEL_CONFIGS["large"]`.
 
 ---
 
